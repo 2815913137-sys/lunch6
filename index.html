@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>午饭搭子 Lunch Buddy</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <main class="app-shell">
+    <aside class="side-panel">
+      <div class="brand">
+        <div class="brand-icon">🍜</div>
+        <div>
+          <h1>午饭搭子</h1>
+          <p>公司附近，一起吃顿好饭</p>
+        </div>
+      </div>
+      <div class="progress-card">
+        <div class="progress-title">今日约饭进度</div>
+        <div class="steps">
+          <span class="step active" data-step="0">偏好</span>
+          <span class="step" data-step="1">搜寻</span>
+          <span class="step" data-step="2">邀约</span>
+          <span class="step" data-step="3">聊天</span>
+          <span class="step" data-step="4">评价</span>
+        </div>
+      </div>
+      <div class="persona-card">
+        <img src="assets/avatar-girl.png" alt="用户头像" />
+        <div>
+          <b>今天的午餐人设</b>
+          <p id="personaText">想吃热乎的，也想轻松认识同事。</p>
+        </div>
+      </div>
+      <button class="ghost-btn" data-screen="profile">查看午餐人设 / 收藏</button>
+    </aside>
+
+    <section class="phone-frame">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">FEISHU MINI APP</span>
+          <h2 id="pageTitle">今天想怎么吃？</h2>
+        </div>
+        <img class="mini-avatar" src="assets/avatar-girl.png" alt="头像" />
+      </header>
+
+      <section class="screen active" id="home">
+        <div class="hero-card">
+          <div>
+            <p class="tag">12:02 · 午餐推荐已开启</p>
+            <h3>先选一下今天的午餐状态</h3>
+            <p>我们会根据口味、距离、预算和社交倾向，为你推荐餐厅和合适的搭子。</p>
+          </div>
+          <div class="hero-emoji">🥘</div>
+        </div>
+        <div class="choice-grid single">
+          <button class="choice selected" data-group="status">想找搭子吃饭</button>
+          <button class="choice" data-group="status">自己吃 / 暂不匹配</button>
+        </div>
+        <div class="form-section">
+          <h4>食物类型</h4>
+          <div class="chips" data-key="food">
+            <button class="chip active">牛肉火锅</button><button class="chip">西餐轻食</button><button class="chip">日料</button><button class="chip">韩餐</button><button class="chip">面食</button><button class="chip">咖啡简餐</button>
+          </div>
+          <h4>距离 / 预算</h4>
+          <div class="chips" data-key="distance"><button class="chip active">步行 10 分钟</button><button class="chip">步行 5 分钟</button><button class="chip">步行 15 分钟</button></div>
+          <div class="chips" data-key="budget"><button class="chip">低预算</button><button class="chip active">中预算</button><button class="chip">高预算</button></div>
+          <h4>社交倾向</h4>
+          <div class="chips" data-key="social"><button class="chip">安静吃饭</button><button class="chip active">轻松聊天</button><button class="chip">认识新朋友</button></div>
+        </div>
+        <button class="primary-btn" data-screen="matching">开始匹配餐厅和搭子</button>
+      </section>
+
+      <section class="screen" id="matching">
+        <div class="matching-box">
+          <div class="loader"><span></span><span></span><span></span></div>
+          <h3>正在匹配午餐方案...</h3>
+          <p>综合公司附近餐厅、口味相似度、步行距离和午餐时间。</p>
+          <div class="match-tags"><span>口味相近</span><span>距离合适</span><span>午餐时间一致</span></div>
+        </div>
+        <button class="primary-btn" data-screen="search">查看推荐结果</button>
+      </section>
+
+      <section class="screen" id="search">
+        <div class="map-wrap">
+          <img src="assets/map.png" alt="公司附近餐厅地图" />
+          <button class="pin pin-big active" style="top:25%;left:73%" data-restaurant="chaofa"><span></span></button>
+          <button class="pin" style="top:44%;left:56%" data-restaurant="sour"><span></span></button>
+          <button class="pin" style="top:31%;left:22%" data-restaurant="fat"><span></span></button>
+        </div>
+        <div class="restaurant-panel">
+          <div class="restaurant-card active" id="card-chaofa">
+            <img src="assets/store-chaofa.png" alt="潮发潮汕牛肉店门店卡片" />
+            <div class="card-actions"><button class="small-btn">♡ 收藏</button><button class="small-btn filled" data-screen="buddy">看看搭子</button></div>
+          </div>
+          <div class="restaurant-card" id="card-sour">
+            <img src="assets/store-wagas.png" alt="Wagas 门店卡片" />
+            <div class="card-actions"><button class="small-btn">♡ 收藏</button><button class="small-btn filled" data-screen="buddy">看看搭子</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="buddy">
+        <div class="section-head"><h3>为你匹配的午饭搭子</h3><p>已弱化隐私，仅展示昵称、楼层和偏好。</p></div>
+        <div class="buddy-list">
+          <article class="buddy selected">
+            <img src="assets/avatar-boy.png" alt="搭子头像" />
+            <div><b>阿橙 · 产品部 12F</b><p>牛肉火锅 / 不赶时间 / 轻松聊天</p><span>匹配度 96%</span></div>
+          </article>
+          <article class="buddy">
+            <img src="assets/avatar-girl.png" alt="搭子头像" />
+            <div><b>小圆 · 设计部 8F</b><p>轻食西餐 / 12:20 出发 / 安静吃饭</p><span>匹配度 88%</span></div>
+          </article>
+        </div>
+        <div class="notice-card">推荐理由：你们都选择了中预算、10分钟步行范围，并且午餐社交倾向相近。</div>
+        <button class="primary-btn" data-screen="invite">发起邀约</button>
+        <button class="text-btn" data-screen="search">更换餐厅</button>
+      </section>
+
+      <section class="screen" id="invite">
+        <div class="invite-card">
+          <h3>确认午餐邀约</h3>
+          <label>餐厅</label><div class="input-like">潮发潮汕牛肉店（石牌桥店）</div>
+          <label>时间</label><div class="input-like">今天 12:20 出发</div>
+          <label>碰头地点</label><div class="input-like">公司一楼大堂 · 橙色沙发旁</div>
+          <label>邀请语</label><textarea>我也想吃牛肉火锅，要不要一起？可以在大堂碰头～</textarea>
+        </div>
+        <button class="primary-btn" data-screen="successInvite">发送邀约</button>
+      </section>
+
+      <section class="screen" id="successInvite">
+        <div class="success-box">
+          <div class="success-icon">✓</div>
+          <h3>对方已接受邀约</h3>
+          <p>已生成午餐约定卡，聊天窗口已开启。</p>
+          <div class="appointment">
+            <b>潮发潮汕牛肉店</b><span>12:20 · 公司一楼大堂集合</span><em>状态：待出发</em>
+          </div>
+        </div>
+        <button class="primary-btn" data-screen="chat">进入聊天</button>
+      </section>
+
+      <section class="screen" id="chat">
+        <div class="chat-window">
+          <div class="message other"><img src="assets/avatar-boy.png" alt=""><p>可以！我也正好想吃热乎的。</p></div>
+          <div class="message me"><p>那我们 12:20 大堂见～</p><img src="assets/avatar-girl.png" alt=""></div>
+          <div class="store-share"><img src="assets/store-chaofa.png" alt="餐厅卡片"><button>发送当前餐厅卡片</button></div>
+          <div class="quick-actions"><button>查看餐厅</button><button>导航</button><button>修改约定</button><button data-screen="review">确认已碰头</button></div>
+        </div>
+      </section>
+
+      <section class="screen" id="profile">
+        <div class="profile-head"><img src="assets/avatar-girl.png" alt=""><div><h3>我的午餐人设</h3><p>偏好会用于优化下次推荐，不公开展示。</p></div></div>
+        <div class="stats"><div><b>牛肉火锅</b><span>常吃类型</span></div><div><b>￥60-90</b><span>常用预算</span></div><div><b>轻松聊天</b><span>社交偏好</span></div></div>
+        <h4>收藏餐厅</h4>
+        <div class="mini-store"><img src="assets/store-chaofa.png" alt=""><button data-screen="chat">发给搭子</button></div>
+        <button class="primary-btn" data-screen="home">返回首页</button>
+      </section>
+
+      <section class="screen" id="review">
+        <div class="section-head"><h3>午餐结束啦，给这次体验打个分</h3><p>评价会帮助系统沉淀更准确的午餐画像。</p></div>
+        <div class="rating-tags"><button class="active">准时</button><button class="active">口味合拍</button><button>聊天舒服</button><button>愿意再约</button></div>
+        <textarea placeholder="可以写一点反馈，比如排队情况、聊天体验、餐厅是否适合下次再来。">牛肉很新鲜，对方也很好沟通，下次可以继续匹配。</textarea>
+        <label class="switch"><input type="checkbox" checked><span></span> 双方同意后交换飞书联系方式</label>
+        <button class="primary-btn" data-screen="done">提交评价</button>
+      </section>
+
+      <section class="screen" id="done">
+        <div class="success-box final">
+          <div class="success-icon">🍊</div>
+          <h3>今日午饭搭子已完成</h3>
+          <p>已保存餐厅、搭子评价和午餐画像，下次会推荐更合拍的选择。</p>
+        </div>
+        <button class="primary-btn" data-screen="home">再来一次</button>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
